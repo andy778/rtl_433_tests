@@ -4,30 +4,31 @@
 - Uponor
 
 ## Supported Models
-- Clean 1 (inner/outer unit radio link)
+- Clean 1 (link between the outer tank unit and the indoor info panel)
 
 ## Notes
 
-The Clean 1 links the outer (tank) unit and the inner (indoor display) unit on
-the 868 MHz band. U1 on the PCB is a Nordic nRF9E5 (nRF905 transceiver + 8051
-MCU). The radio PHY is nRF905: GFSK, ~868.3 MHz.
+The radio on both units is a Nordic nRF9E5 (nRF905 transceiver + 8051).
+Every parameter below comes from the unit's firmware and was confirmed on
+live captures:
 
-Measured from RTL-SDR captures:
+- Carrier    : 868.2 MHz (nRF905 channel 117). Record a little low, e.g.
+               `-f 868.05M`, so the carrier clears the RTL-SDR DC spike.
+- Modulation : FSK, 50 kbps data, Manchester on air (100 kchip/s, 10 us
+               half-bit). Needs `-s 1000k` or more.
+- Frame      : `[preamble] [address EA EA EA EA] [payload 32 B] [CRC-16]`.
+               The address is a firmware constant shared by every unit.
+               The CRC is the nRF905 hardware CRC-16/CCITT-FALSE over
+               address + payload.
+- Payload    : a small message protocol with its own application CRC.
+               Each frame carries a recipient and a sender node ID. The
+               decoder reports the sender as `id`.
+- Traffic    : about every 62 s the outer unit sends a heartbeat to the
+               panel, and the panel ACKs ~19 ms later. Alarm frames
+               (`chemical_low`, `high_water`, `device_fault`,
+               `sludge_reminder`, `gsm_fault`, each clear/active) are sent
+               only when that alarm changes, and all five are sent as clear
+               at power-up.
 
-- Carrier    : ~868.3 MHz (a specific nRF905 channel), recorded at 868.2 MHz.
-- Modulation : FSK, deviation ~±38 kHz.
-- Line rate  : 100 kbps (10 µs/bit), not the nRF905 50 kbps default.
-- Coding     : payload is Manchester-encoded in the nRF9E5 firmware (raw
-               `01` -> 1, `10` -> 0). Raw 100 kbps line => ~50 kbps of data.
-- Framing    : each transmit event (~every 62 s) is a two-packet exchange —
-               packet A then a ~19 ms gap then packet B, at very different RSSI
-               (the near/far units answering each other).
-- Header     : every Manchester-decoded packet begins `fd 7a ba ba ba 83`,
-               anchored on `fd 7a`.
-- Payload    : ~30 bytes after the header, slowly-changing telemetry (near
-               byte-identical across consecutive events).
-
-The exact payload field semantics (water level, temperature, phase, alarm code,
-pump state) and any application CRC are not yet resolved, so the decoder ships
-disabled and emits the header plus the raw Manchester-decoded payload as hex for
-display-correlated analysis.
+Decoder: `uponor_clean1`. Full protocol spec, with derivation and test
+vectors: <https://github.com/andy778/UClean1/blob/main/docs/rtl433-implementation-spec.md>
