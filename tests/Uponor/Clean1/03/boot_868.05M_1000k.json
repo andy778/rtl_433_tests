@@ -1,0 +1,14 @@
+{"time" : "@0.052458s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "message", "node_dst" : "800d6e", "msg_len" : 1, "msg_type" : 36, "msg_name" : "heartbeat", "mic" : "CRC"}
+{"time" : "@0.078235s", "model" : "Uponor-Clean1", "id" : "800d6e", "role" : "ack", "node_dst" : "c0234b", "msg_len" : 0, "mic" : "CRC"}
+{"time" : "@0.161793s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "message", "node_dst" : "800d6e", "msg_len" : 2, "msg_type" : 32, "msg_name" : "chemical_low", "msg_state" : 0, "mic" : "CRC"}
+{"time" : "@0.192714s", "model" : "Uponor-Clean1", "id" : "800d6e", "role" : "ack", "node_dst" : "c0234b", "msg_len" : 0, "mic" : "CRC"}
+{"time" : "@0.315775s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "message", "node_dst" : "800d6e", "msg_len" : 2, "msg_type" : 33, "msg_name" : "high_water", "msg_state" : 0, "mic" : "CRC"}
+{"time" : "@0.346195s", "model" : "Uponor-Clean1", "id" : "800d6e", "role" : "ack", "node_dst" : "c0234b", "msg_len" : 0, "mic" : "CRC"}
+{"time" : "@0.452536s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "message", "node_dst" : "800d6e", "msg_len" : 2, "msg_type" : 34, "msg_name" : "device_fault", "msg_state" : 0, "mic" : "CRC"}
+{"time" : "@0.483183s", "model" : "Uponor-Clean1", "id" : "800d6e", "role" : "ack", "node_dst" : "c0234b", "msg_len" : 0, "mic" : "CRC"}
+{"time" : "@0.525455s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "message", "node_dst" : "800d6e", "msg_len" : 2, "msg_type" : 35, "msg_name" : "sludge_reminder", "msg_state" : 0, "mic" : "CRC"}
+{"time" : "@0.556056s", "model" : "Uponor-Clean1", "id" : "800d6e", "role" : "ack", "node_dst" : "c0234b", "msg_len" : 0, "mic" : "CRC"}
+{"time" : "@0.676009s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "message", "node_dst" : "800d6e", "msg_len" : 2, "msg_type" : 38, "msg_name" : "gsm_fault", "msg_state" : 0, "mic" : "CRC"}
+{"time" : "@0.706793s", "model" : "Uponor-Clean1", "id" : "800d6e", "role" : "ack", "node_dst" : "c0234b", "msg_len" : 0, "mic" : "CRC"}
+{"time" : "@0.803124s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "message", "node_dst" : "800d6e", "msg_len" : 1, "msg_type" : 36, "msg_name" : "heartbeat", "mic" : "CRC"}
+{"time" : "@0.828973s", "model" : "Uponor-Clean1", "id" : "800d6e", "role" : "ack", "node_dst" : "c0234b", "msg_len" : 0, "mic" : "CRC"}

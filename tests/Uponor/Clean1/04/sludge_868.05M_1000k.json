@@ -1,0 +1,2 @@
+{"time" : "@0.175659s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "ack", "node_dst" : "5a5a01", "msg_len" : 0, "mic" : "CRC"}
+{"time" : "@0.304690s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "reply", "node_dst" : "5a5a01", "msg_len" : 5, "msg_type" : 70, "msg_name" : "sludge", "msg_data" : "007f0320", "sludge_count" : 127, "sludge_limit" : 800, "mic" : "CRC"}

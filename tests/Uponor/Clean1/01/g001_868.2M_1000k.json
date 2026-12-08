@@ -1,0 +1,2 @@
+{"time" : "@0.236648s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "message", "node_dst" : "800d6e", "msg_len" : 1, "msg_type" : 36, "msg_name" : "heartbeat", "mic" : "CRC"}
+{"time" : "@0.262263s", "model" : "Uponor-Clean1", "id" : "800d6e", "role" : "ack", "node_dst" : "c0234b", "msg_len" : 0, "mic" : "CRC"}

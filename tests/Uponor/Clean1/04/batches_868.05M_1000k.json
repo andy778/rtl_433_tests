@@ -1,0 +1,1 @@
+{"time" : "@0.239156s", "model" : "Uponor-Clean1", "id" : "c0234b", "role" : "reply", "node_dst" : "5a5a01", "msg_len" : 5, "msg_type" : 69, "msg_name" : "batches", "msg_data" : "056c0016", "batch_count" : 1388, "batch_e021" : 22, "mic" : "CRC"}
